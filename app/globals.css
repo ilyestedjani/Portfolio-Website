@@ -1,0 +1,36 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+:root{--bg:15 18 38;--surface:24 28 54;--fg:238 239 247;--muted:168 173 200;--accent:232 192 130;color-scheme:dark}
+:root.light{--bg:250 250 252;--surface:238 240 247;--fg:21 24 46;--muted:79 85 112;--accent:135 86 18;color-scheme:light}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{@apply bg-bg text-fg font-sans antialiased leading-relaxed}
+h1,h2,h3{@apply font-display tracking-tight}
+:focus-visible{outline:2px solid rgb(var(--accent));outline-offset:3px}
+.btn{@apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium transition hover:-translate-y-0.5}
+.btn-primary{@apply btn bg-accent text-bg}
+.btn-ghost{@apply btn border border-fg/20 hover:border-accent}
+.field{@apply w-full rounded-lg border border-fg/15 bg-bg px-4 py-3}
+
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.halo::before{content:"";position:absolute;inset:-50%;background:conic-gradient(transparent 55%,rgb(var(--accent)),#67d4e8,transparent 95%);animation:spin 8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){.halo::before{animation:none}}
+.walker svg{transition:transform .2s}
+.walker[data-dir=left] svg{transform:scaleX(-1)}
+.walker .leg,.walker .swing,.walker .arm{transform-box:view-box}
+.walker .leg.a{transform-origin:146px 318px}.walker .leg.b{transform-origin:194px 318px}
+.walker .swing.a{transform-origin:118px 236px}.walker .swing.b{transform-origin:226px 236px}
+.walker .arm{transform-origin:232px 236px;animation:wave 1.8s ease-in-out infinite}
+.walker .walk-only,.walker.walking .idle-only{display:none}
+.walker.walking .walk-only{display:inline}
+.walker .face{transition:transform .2s}
+.walker.walking .face{transform:translateX(9px)}
+.walker.walking .a{animation:stride .5s ease-in-out infinite alternate}
+.walker.walking .b{animation:stride .5s ease-in-out infinite alternate-reverse}
+.walker.walking svg{animation:bob .25s ease-in-out infinite alternate}
+.bit{position:absolute;bottom:70%;font:700 13px monospace;color:rgb(var(--muted));animation:rise 1.4s ease-out forwards}
+@keyframes stride{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+@keyframes bob{to{translate:0 -4px}}
+@keyframes wave{50%{transform:rotate(14deg)}}
+@keyframes rise{to{transform:translateY(-70px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.walker .arm{animation:none}}
